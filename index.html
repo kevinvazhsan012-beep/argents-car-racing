@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>ARGENT'S CAR RACING</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<style>
+:root{--bg:#0b0d12;--fg:#fff;--ac:#ff5a1a;--pn:rgba(10,12,18,.72)}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--fg);font:700 15px system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+body>canvas{position:fixed;inset:0;width:100%;height:100%}
+#ui{position:fixed;inset:0;display:flex;align-items:center;padding:0 max(24px,env(safe-area-inset-left));pointer-events:none}
+.side{pointer-events:auto;display:flex;flex-direction:column;gap:9px;background:var(--pn);padding:18px 22px;border-radius:16px;min-width:260px;max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch}.wide{width:min(520px,60vw)}
+h1{margin:0 0 4px;font-size:clamp(28px,6vw,46px);line-height:1;letter-spacing:2px}h1 span{color:var(--ac)}h2{margin:0}
+button{background:#1a1d27;color:var(--fg);border:2px solid #fff2;border-radius:12px;padding:12px 16px;font:inherit;text-align:left;touch-action:manipulation}
+button.on,button.pri{background:var(--ac);border-color:var(--ac)}button:disabled{opacity:.4}
+.pill{background:#fff1;border-radius:20px;padding:6px 12px;align-self:flex-start}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.nm{flex:1;text-align:center}
+.card{display:flex;flex-direction:column;gap:2px}.card small,.up small{display:block;opacity:.65;font-weight:500;font-size:12px}
+.up{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff1;border-radius:12px;padding:8px 12px}.up em{color:var(--ac)}
+.st{display:flex;align-items:center;gap:8px}.st label{width:110px;font-size:13px;opacity:.8}.bar{flex:1;height:8px;background:#fff2;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid #fff6;display:inline-block}
+#hud{position:fixed;inset:0;pointer-events:none}
+#top{position:absolute;left:12px;top:calc(8px + env(safe-area-inset-top,0px));background:var(--pn);padding:8px 14px;border-radius:12px}
+#spd{font-size:34px}#gr{font-size:24px;color:var(--ac);margin-left:8px}#rpm,#nit{display:block;height:100%;width:0;background:var(--ac)}#nit{background:#3ab0ff}.hb{height:7px;width:150px;background:#fff2;margin-top:4px}
+#info{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:var(--pn);padding:6px 16px;border-radius:12px;text-align:center}#pos{font-size:26px;color:var(--ac)}
+#msg{position:absolute;left:50%;top:32%;transform:translateX(-50%);font-size:clamp(40px,10vw,90px);text-shadow:0 3px 10px #000;text-align:center}
+#mini{position:absolute;right:12px;top:calc(8px + env(safe-area-inset-top,0px));width:120px;height:120px;background:var(--pn);border-radius:12px}
+#fps{position:fixed;left:4px;bottom:2px;font-size:11px;opacity:.8;display:none}
+#tb{position:absolute;right:12px;top:140px;display:flex;gap:6px;pointer-events:auto}#tb button{padding:8px 12px}
+#ctl{position:fixed;inset:0;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-end;padding:0 14px calc(14px + env(safe-area-inset-bottom,0px))}
+#ctl>div{display:flex;gap:10px;pointer-events:auto}#cR{flex-wrap:wrap;justify-content:flex-end;max-width:300px}#ctl button{text-align:center;padding:12px 14px;background:#0009}.big{width:92px;height:92px;font-size:20px}
+</style></head><body>
+<div id="ui"></div>
+<div id="hud"><div id="top"><span id="spd">0</span> km/h<span id="gr"></span><div class="hb"><i id="rpm"></i></div><div class="hb"><i id="nit"></i></div></div>
+<div id="info"><div id="pos"></div><div id="lap"></div><div id="tm"></div></div><div id="msg"></div><canvas id="mini" width="140" height="140"></canvas>
+<div id="tb"><button onclick="setCamera(1)">CAM</button><button onclick="pause()">⏸</button></div></div>
+<div id="ctl"><div id="cL"></div><div id="cR"></div></div><div id="fps"></div>
+<script src="three.min.js"></script><script src="game.js"></script></body></html>
