@@ -1,0 +1,8 @@
+{
+  "appId": "com.argent.carracing",
+  "appName": "Argent's Car Racing",
+  "webDir": "www",
+  "backgroundColor": "#0b0d12",
+  "server": { "androidScheme": "https" },
+  "android": { "allowMixedContent": false, "webContentsDebuggingEnabled": false }
+}
